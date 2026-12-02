@@ -1,0 +1,762 @@
+/* ==========================================================================
+   QuickSort Analyzer — Oceanic Glass Design System (Full-Viewport Open 3D Stage)
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+    --font-family-display: 'Big Shoulders Display', 'Big Shoulders', ui-sans-serif, system-ui, sans-serif;
+    --font-family-body: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --letter-spacing-display: 0.025em;
+    --leading-tight: 1.06;
+    --leading-snug: 1.35;
+    --leading-body: 1.65;
+
+    --radius-inner: 0.9rem;
+    --radius-outer: 1.4rem;
+    --radius-pill: 999px;
+    --radius-full: 9999px;
+
+    --blur-glass: 14px;
+
+    /* Core Oceanic Abyssal Dark Palette */
+    --color-ocean-950: #04202a;
+    --color-ocean-900: #07303b;
+    --color-ocean-800: #0b4552;
+    --color-ocean-700: #0f6070;
+
+    --color-aqua-500: #20b8c4;
+    --color-aqua-300: #7fe3e0;
+    --color-aqua-200: #a9dedb;
+    --color-aqua-100: #eafffb;
+
+    --color-lime-300: #c6f27d;
+    --color-lime-400: #a6e45a;
+    --color-lime-600: #6fbf2b;
+
+    --color-coral-500: #ff6a55;
+    --color-coral-300: #ffa496;
+
+    --color-ink-900: #06303a;
+
+    --color-glass-lo: rgba(255, 255, 255, 0.05);
+    --color-glass-mid: rgba(255, 255, 255, 0.12);
+    --color-glass-gloss: rgba(255, 255, 255, 0.24);
+    --color-glass-shine: rgba(255, 255, 255, 0.65);
+    --color-glass-shade: rgba(0, 14, 22, 0.55);
+    --color-glass-tint: rgba(2, 36, 48, 0.72);
+
+    --color-lime-glow: rgba(166, 228, 90, 0.5);
+    --color-aqua-glow: rgba(127, 227, 224, 0.35);
+
+    --color-accent: var(--color-aqua-500);
+    --color-accent-hover: var(--color-aqua-300);
+    --color-border: rgba(255, 255, 255, 0.22);
+    --color-border-strong: rgba(127, 227, 224, 0.42);
+    --color-focus: var(--color-lime-300);
+    --color-lamp: var(--color-lime-400);
+    --color-lamp-hi: var(--color-lime-300);
+    --color-lamp-lo: var(--color-lime-600);
+    --color-surface: var(--color-glass-tint);
+    --color-surface-solid: rgba(5, 36, 46, 0.94);
+    --color-surface-alt: rgba(11, 69, 82, 0.5);
+    --color-text-body: var(--color-aqua-100);
+    --color-text-muted: var(--color-aqua-200);
+    --color-text-on-lamp: var(--color-ink-900);
+    --color-denied: var(--color-coral-500);
+    --color-wall-glow: var(--color-aqua-glow);
+    --color-wall-glow-alt: var(--color-lime-glow);
+    --color-wall-top: var(--color-ocean-950);
+    --color-wall-mid: var(--color-ocean-800);
+    --color-wall-low: var(--color-ocean-700);
+    --gradient-title: linear-gradient(172deg, #f4fbfc 0%, #c4dce1 34%, #9dbcc5 52%, #d3e6ea 72%, #adc8cf 100%);
+    --color-input-bg: rgba(4, 32, 42, 0.78);
+    --color-table-row-hover: rgba(32, 184, 196, 0.14);
+
+    --duration-fast: 0.12s;
+    --duration-default: 0.24s;
+    --duration-slow: 0.55s;
+
+    --size-header: 4.25rem;
+    --size-touch: 2.85rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-family-body);
+    font-size: 1rem;
+    line-height: var(--leading-body);
+    color: var(--color-text-body);
+    background:
+        radial-gradient(62rem 40rem at 12% -8%, color-mix(in srgb, var(--color-wall-glow) 55%, transparent), transparent 70%),
+        radial-gradient(52rem 36rem at 94% 10%, color-mix(in srgb, var(--color-wall-glow-alt) 45%, transparent), transparent 70%),
+        linear-gradient(to bottom, var(--color-wall-top), var(--color-wall-mid) 56%, var(--color-wall-low));
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: color var(--duration-default) ease;
+}
+
+/* Display typography */
+.rk-display {
+    font-family: var(--font-family-display);
+    letter-spacing: var(--letter-spacing-display);
+    line-height: var(--leading-tight);
+    font-weight: 800;
+    background-image: var(--gradient-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.rk-accent {
+    background: linear-gradient(to right, var(--color-lamp-hi), var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: normal;
+}
+
+/* Full-Viewport Borderless 3D Stage (Zero Clipping Seam) */
+.rk-stage-open {
+    position: relative;
+    width: 100%;
+    height: 380px;
+}
+
+@media (min-width: 1024px) {
+    .rk-stage-open {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        z-index: 1;
+    }
+}
+
+.rk-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.rk-stage-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.rk-stage-canvas:active {
+    cursor: grabbing;
+}
+
+.rk-stage-canvas[data-state="ready"] {
+    opacity: 1;
+}
+
+.rk-stage-controls {
+    position: absolute;
+    bottom: 5.25rem;
+    right: 1.5rem;
+    z-index: 15;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+@media (max-width: 1023.98px) {
+    .rk-stage-controls {
+        bottom: 0.75rem;
+        right: 0.75rem;
+    }
+}
+
+/* Glass Surface */
+.rk-glass {
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    backdrop-filter: blur(var(--blur-glass));
+    background: linear-gradient(to bottom, var(--color-glass-gloss), var(--color-glass-lo) 70%), var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow:
+        inset 0 1px 0 var(--color-glass-shine),
+        0 0.5rem 1.75rem var(--color-glass-shade);
+    transition: border-color var(--duration-default) ease, box-shadow var(--duration-default) ease, background var(--duration-default) ease;
+}
+
+/* Full-Width Sticky Pill Header */
+.rk-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 0.75rem 1rem 0;
+}
+
+@media (min-width: 768px) {
+    .rk-header {
+        padding: 0.75rem 1.5rem 0;
+    }
+}
+
+.rk-nav-shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--size-header);
+    padding: 0.5rem 0.95rem 0.5rem 1.35rem;
+    border-radius: var(--radius-full);
+}
+
+.rk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--color-text-body);
+    white-space: nowrap;
+}
+
+.rk-brand-title {
+    font-family: var(--font-family-display);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    line-height: 1;
+}
+
+.rk-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-body);
+    text-decoration: none;
+    transition: color var(--duration-default) ease, transform var(--duration-default) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rk-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.1rem;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(to right, var(--color-lamp-hi), var(--color-accent));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform var(--duration-slow) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rk-nav-link:hover,
+.rk-nav-link:focus-visible,
+.rk-nav-link[aria-current="page"] {
+    color: var(--color-accent);
+}
+
+.rk-nav-link:hover {
+    transform: translateY(-1px);
+}
+
+.rk-nav-link:hover::after,
+.rk-nav-link:focus-visible::after,
+.rk-nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Icon & Control Pill Buttons */
+.rk-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--size-touch);
+    height: var(--size-touch);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-body);
+    cursor: pointer;
+    transition: box-shadow var(--duration-default) ease, transform var(--duration-default) ease, border-color var(--duration-default) ease;
+}
+
+.rk-icon-btn:hover {
+    border-color: var(--color-lamp);
+    box-shadow:
+        inset 0 1px 0 var(--color-glass-shine),
+        0 0.25rem 0.75rem var(--color-glass-shade),
+        0 0 1rem var(--color-lime-glow);
+    transform: scale(1.06);
+}
+
+.rk-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.rk-theme-icon {
+    grid-area: 1 / 1;
+    transition: opacity var(--duration-default) ease, transform var(--duration-slow) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-st-theme="light"] .rk-theme-moon,
+:root[data-st-theme="dark"] .rk-theme-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+}
+
+:root[data-st-theme="light"] .rk-theme-sun,
+:root[data-st-theme="dark"] .rk-theme-moon {
+    opacity: 1;
+    transform: none;
+}
+
+.rk-icon-btn[data-sound-state="on"] .rk-sound-off,
+.rk-icon-btn[data-sound-state="off"] .rk-sound-on {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+}
+
+/* Primary Bioluminescent Lamp CTA */
+.rk-lamp {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: var(--size-touch);
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-glass-shine);
+    background: linear-gradient(to bottom, var(--color-lamp-hi), var(--color-lamp) 48%, var(--color-lamp-lo));
+    box-shadow:
+        inset 0 1px 0 var(--color-glass-shine),
+        0 0.35rem 1rem var(--color-glass-shade);
+    color: var(--color-text-on-lamp);
+    font-family: var(--font-family-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow var(--duration-default) ease, transform var(--duration-default) ease, opacity var(--duration-fast) ease;
+}
+
+.rk-lamp::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -100%;
+    width: 60%;
+    background: linear-gradient(to right, transparent, var(--color-glass-shine), transparent);
+    transform: skew(-20deg);
+    transition: transform var(--duration-slow) ease;
+    pointer-events: none;
+}
+
+.rk-lamp:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+        inset 0 1px 0 var(--color-glass-shine),
+        0 0.45rem 1.15rem var(--color-glass-shade),
+        0 0 1.25rem var(--color-lime-glow);
+}
+
+.rk-lamp:hover:not(:disabled)::after {
+    transform: translateX(430%) skew(-20deg);
+}
+
+.rk-lamp:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.rk-lamp:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* Ghost Pill Button */
+.rk-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: linear-gradient(to bottom, var(--color-glass-gloss), var(--color-glass-lo));
+    box-shadow: inset 0 1px 0 var(--color-glass-shine);
+    color: var(--color-text-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color var(--duration-default) ease, box-shadow var(--duration-default) ease, transform var(--duration-default) ease;
+}
+
+.rk-btn-ghost:hover {
+    border-color: var(--color-lamp);
+    box-shadow: inset 0 1px 0 var(--color-glass-shine), 0 0 1rem var(--color-lime-glow);
+    transform: translateY(-1px);
+}
+
+/* Chip & Glowing Indicator Dots */
+.rk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: linear-gradient(to bottom, var(--color-glass-gloss) 48%, var(--color-glass-lo) 52%), var(--color-surface);
+    box-shadow: inset 0 1px 0 var(--color-glass-shine);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-body);
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.rk-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.rk-dot-lime {
+    background: var(--color-lamp);
+    box-shadow: 0 0 0.5rem var(--color-lamp);
+}
+
+.rk-dot-aqua {
+    background: var(--color-accent);
+    box-shadow: 0 0 0.5rem var(--color-accent);
+}
+
+.rk-dot-coral {
+    background: var(--color-denied);
+    box-shadow: 0 0 0.5rem var(--color-denied);
+}
+
+.rk-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+}
+
+/* Form Controls */
+.rk-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.rk-input,
+.rk-select {
+    width: 100%;
+    min-height: 2.95rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--color-border);
+    background: var(--color-input-bg);
+    color: var(--color-text-body);
+    font-family: var(--font-family-body);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color var(--duration-default) ease, box-shadow var(--duration-default) ease, background var(--duration-default) ease;
+}
+
+.rk-input:focus,
+.rk-select:focus {
+    border-color: var(--color-lamp);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-lamp) 24%, transparent);
+}
+
+.rk-input[type="number"]::-webkit-outer-spin-button,
+.rk-input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rk-input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Data Tables */
+.rk-table-wrap {
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    overflow: auto;
+}
+
+.rk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+
+.rk-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 0.85rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    background: var(--color-surface-solid);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(12px);
+}
+
+.rk-table tbody td {
+    padding: 0.72rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent);
+}
+
+.rk-table tbody tr {
+    transition: background-color var(--duration-fast) ease;
+}
+
+.rk-table tbody tr:hover {
+    background: var(--color-table-row-hover);
+}
+
+.rk-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rk-col-highlight {
+    font-weight: 700;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Stat / Metric Cards */
+.rk-stat-card {
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    padding: 1.2rem 1.35rem;
+    box-shadow: inset 0 1px 0 var(--color-glass-shine);
+}
+
+.rk-stat-value {
+    font-family: var(--font-family-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.025em;
+    font-variant-numeric: tabular-nums;
+
+}
+
+.rk-selishih-value {
+    font-family: var(--font-family-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.025em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Alerts & Banners */
+.rk-alert {
+    border-radius: var(--radius-inner);
+    padding: 0.9rem 1.15rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.rk-alert-success {
+    border-color: var(--color-lamp);
+    background: color-mix(in srgb, var(--color-lamp) 15%, var(--color-surface));
+    color: var(--color-text-body);
+}
+
+.rk-alert-error {
+    border-color: var(--color-denied);
+    background: color-mix(in srgb, var(--color-denied) 14%, var(--color-surface));
+    color: var(--color-text-body);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 0.45rem;
+    height: 0.45rem;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-glass-lo);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-lamp);
+}
+
+/* Full-Width Bottom Dock Footer */
+.rk-footer-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 80;
+    width: 100%;
+    padding: 0 1rem 0.75rem;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .rk-footer-bar {
+        padding: 0 1.5rem 0.75rem;
+    }
+}
+
+.rk-footer-shell {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-outer);
+    pointer-events: auto;
+}
+
+.rk-footer-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-slow) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rk-footer-shell[data-open="true"] .rk-footer-drawer {
+    grid-template-rows: 1fr;
+}
+
+.rk-footer-drawer-inner {
+    overflow: hidden;
+}
+
+.rk-footer-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.rk-footer-shell[data-open="true"] .rk-footer-strip {
+    border-top: 1px solid var(--color-border);
+}
+
+.rk-footer-hook {
+    position: absolute;
+    bottom: 100%;
+    right: 1.5rem;
+    width: 2.75rem;
+    height: 1.45rem;
+    border-radius: var(--radius-full) var(--radius-full) 0 0;
+    border-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    cursor: pointer;
+    margin-bottom: -1px;
+}
+
+.rk-footer-chevron {
+    transition: transform var(--duration-default) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rk-footer-shell[data-open="true"] .rk-footer-chevron {
+    transform: rotate(180deg);
+}
+
+/* Rise Entry Animation */
+@keyframes rk-rise {
+    from {
+        opacity: 0;
+        transform: translateY(0.6rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.rk-rise {
+    animation: rk-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rk-rise-d1 {
+    animation-delay: 0.08s;
+}
+
+.rk-rise-d2 {
+    animation-delay: 0.16s;
+}
+
+/* Mobile Drawer */
+.rk-mobile-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(20rem, 88vw);
+    z-index: 200;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rk-mobile-drawer[aria-hidden="false"] {
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rk-rise,
+    .rk-lamp::after,
+    .rk-nav-link::after,
+    .rk-theme-icon {
+        animation: none !important;
+        transition: none !important;
+    }
+}

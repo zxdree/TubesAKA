@@ -1,45 +1,75 @@
 @extends('layouts.app')
 
-@section('title', 'Uji Tunggal - QuickSort Analyzer')
+@section('title', 'Uji Tunggal — QuickSort Analyzer')
+@section('page_id', 'single')
 
 @section('content')
-<div class="space-y-6">
-    <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
-        <div>
-            <h1 class="text-2xl font-bold text-slate-900">Pengujian Tunggal & Inspeksi Hasil</h1>
-            <p class="text-sm text-slate-500 mt-1">Bandingkan waktu eksekusi spesifik dan lihat urutan data mahasiswa hasil Quick Sort.</p>
-        </div>
-        <span style = "color: #005A9C; font-weight:bold ; border-color: #005A9C; font-size: 14px;" class="text-xs font-semibold font-blue bg-slate-100 px-3 py-5 rounded-lg border">Total Data CSV: {{ $totalRows }}</span>
-    </div>
+    <!-- HERO TELEMETRY PANE -->
+    <section class="rk-glass rounded-[1.4rem] p-6 md:p-7 rk-rise">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div class="space-y-3">
+                <p class="rk-eyebrow m-0">
+                    <span class="rk-dot rk-dot-lime"></span>
+                    Modul 01 &middot; Pengujian Tunggal &amp; Inspeksi
+                </p>
+                <h1 class="rk-display text-5xl sm:text-6xl m-0">
+                    UJI TUNGGAL &amp; <em class="rk-accent">INSPEKSI PARTISI</em>
+                </h1>
+                <p class="text-base text-[var(--color-text-muted)] m-0 leading-relaxed max-w-2xl">
+                    Bandingkan waktu eksekusi Quick Sort <strong class="text-[var(--color-text-body)]">Iteratif (Stack Eksplisit)</strong>
+                    dan <strong class="text-[var(--color-text-body)]">Rekursif</strong>, serta amati simulasi partisi 3D secara langsung di kanan.
+                </p>
+            </div>
 
-    <!-- Form Kontrol -->
-    <div class="bg-white p-6 rounded-xl shadow space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div class="rk-chip shrink-0">
+                <span class="rk-dot rk-dot-aqua"></span>
+                <span>Total CSV:</span>
+                <strong class="text-[var(--color-accent)]">{{ number_format($totalRows) }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM KONTROL -->
+    <section class="rk-glass rounded-[1.4rem] p-6 space-y-5 rk-rise rk-rise-d1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="rk-eyebrow">
+                <span class="rk-dot rk-dot-aqua"></span>
+                Parameter Eksperimen
+            </div>
+            <span id="stackWarningChip" class="hidden rk-chip border-[var(--color-denied)] text-[var(--color-denied)]">
+                <span class="rk-dot rk-dot-coral"></span>
+                Batas rekursi (&gt; 2500 non-acak)
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-semibold mb-1">Algoritma</label>
-                <select id="algo" class="w-full border rounded-lg p-2">
+                <label for="algo" class="rk-label">Algoritma</label>
+                <select id="algo" class="rk-select">
                     <option value="both">Bandingkan Keduanya</option>
                     <option value="iterative">Quick Sort Iteratif (Stack)</option>
                     <option value="recursive">Quick Sort Rekursif</option>
                 </select>
             </div>
+
             <div>
-                <label class="block text-sm font-semibold mb-1">Ukuran Input (N)</label>
-                <input type="number" id="size" value="{{ $totalRows }}" min="1" max="50000"
-       class="w-full border rounded-lg p-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                <label for="size" class="rk-label">Ukuran Input (N: 10–10.000)</label>
+                <input type="number" id="size" value="{{ min(10000, max(10, $totalRows)) }}" min="10" max="10000" class="rk-input">
             </div>
+
             <div>
-                <label class="block text-sm font-semibold mb-1">Kondisi Awal Data</label>
-                <select id="scenario" class="w-full border rounded-lg p-2">
+                <label for="scenario" class="rk-label">Kondisi Awal Data</label>
+                <select id="scenario" class="rk-select">
                     <option value="random">Acak (Data Asli CSV)</option>
                     <option value="sorted">Sudah Terurut</option>
                     <option value="nearly_sorted">Hampir Terurut (90%)</option>
                     <option value="reversed">Terurut Terbalik</option>
                 </select>
             </div>
+
             <div>
-                <label class="block text-sm font-semibold mb-1">Urutkan Berdasarkan</label>
-                <select id="sort_by" class="w-full border rounded-lg p-2">
+                <label for="sort_by" class="rk-label">Urutkan Berdasarkan</label>
+                <select id="sort_by" class="rk-select">
                     <option value="final_score" selected>Nilai Akhir (Rata-rata)</option>
                     <option value="math">Nilai Math</option>
                     <option value="reading">Nilai Reading</option>
@@ -47,94 +77,197 @@
                     <option value="id">ID Siswa</option>
                 </select>
             </div>
-            <div>
-                <label class="block text-sm font-semibold mb-1">Arah Urutan</label>
-                <select id="order" class="w-full border rounded-lg p-2">
+
+            <div class="sm:col-span-2">
+                <label for="order" class="rk-label">Arah Urutan</label>
+                <select id="order" class="rk-select">
                     <option value="desc" selected>Terbesar ke Terkecil (DESC)</option>
                     <option value="asc">Terkecil ke Terbesar (ASC)</option>
                 </select>
             </div>
         </div>
 
-        <button onclick="runSingle()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-lg">
-            Jalankan Pengujian
-        </button>
-    </div>
+        <div id="singleError" class="hidden rk-alert rk-alert-error" role="alert"></div>
 
-    <!-- Hasil -->
-    <div id="singleResult" class="hidden bg-white p-6 rounded-xl shadow space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <div class="text-sm text-blue-700">Running Time Iteratif (Stack Eksplisit)</div>
-                <div id="resIter" class="text-2xl font-bold text-blue-900">-</div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button type="button" id="btnRunSingle" onclick="runSingle()" class="rk-lamp">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span>Jalankan Pengujian</span>
+            </button>
+            <span class="text-sm text-[var(--color-text-muted)]">
+                Pengukuran memakai <code>hrtime(true)</code> di server PHP.
+            </span>
+        </div>
+    </section>
+
+    <!-- HASIL EKSEKUSI -->
+    <section id="singleResult" class="hidden rk-glass rounded-[1.4rem] p-6 space-y-6 rk-rise rk-rise-d2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="rk-eyebrow">
+                <span class="rk-dot rk-dot-lime"></span>
+                Telemetri Waktu Eksekusi
             </div>
-            <div class="p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                <div class="text-sm text-amber-700">Running Time Rekursif</div>
-                <div id="resRec" class="text-2xl font-bold text-amber-900">-</div>
+            <span id="singleMetaBadge" class="rk-chip"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rk-stat-card space-y-2">
+                <div class="rk-eyebrow"><span class="rk-dot rk-dot-aqua"></span>Iteratif (Stack)</div>
+                <div id="resIter" class="rk-stat-value text-[var(--color-accent)]">-</div>
+            </div>
+            <div class="rk-stat-card space-y-2">
+                <div class="rk-eyebrow"><span class="rk-dot rk-dot-lime"></span>Rekursif</div>
+                <div id="resRec" class="rk-stat-value text-[var(--color-lamp)]">-</div>
+            </div>
+            <div class="rk-stat-card space-y-2">
+                <div class="rk-eyebrow"><span class="rk-dot rk-dot-coral"></span>Selisih</div>
+                <div id="resDelta" class="rk-selishih-value text-[var(--color-text-body)]">-</div>
             </div>
         </div>
-        <div>
-            <h3 class="text-sm font-semibold mb-2">Preview 25 Data Teratas Hasil Pengurutan:</h3>
-            <div class="overflow-x-auto max-h-80 border rounded-lg">
-                <table class="w-full text-sm text-left">
-                    <thead class="bg-slate-100 sticky top-0">
+
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="rk-display text-3xl m-0">PREVIEW 25 DATA TERATAS</h2>
+                <span class="text-sm text-[var(--color-text-muted)]">Kolom acuan ditandai sorotan</span>
+            </div>
+
+            <div class="rk-table-wrap max-h-96">
+                <table class="rk-table">
+                    <thead>
                         <tr>
-                            <th class="p-2">ID</th>
-                            <th class="p-2">Gender</th>
-                            <th class="p-2">Math</th>
-                            <th class="p-2">Reading</th>
-                            <th class="p-2">Writing</th>
-                            <th class="p-2">Nilai Akhir</th>
+                            <th>ID</th>
+                            <th>Gender</th>
+                            <th>Math</th>
+                            <th>Reading</th>
+                            <th>Writing</th>
+                            <th>Nilai Akhir</th>
                         </tr>
                     </thead>
                     <tbody id="previewTable"></tbody>
                 </table>
             </div>
         </div>
-    </div>
-</div>
-
+    </section>
 @endsection
 
 @push('scripts')
 <script>
-    async function runSingle() {
-        const sortBy = document.getElementById('sort_by').value;
-        const payload = {
-            algo: document.getElementById('algo').value,
-            size: document.getElementById('size').value,
-            scenario: document.getElementById('scenario').value,
-            sort_by: sortBy,
-            order: document.getElementById('order').value
-        };
+    const scenarioEl = document.getElementById('scenario');
+    const orderEl = document.getElementById('order');
+    const sizeEl = document.getElementById('size');
+    const algoEl = document.getElementById('algo');
+    const warningChip = document.getElementById('stackWarningChip');
 
-        const res = await fetch("{{ route('quicksort.single') }}", {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok) {
-            alert('Input tidak valid: ' + (data.message || 'Periksa kembali parameter pengujian'));
-            return;
+    function syncStagePreview() {
+        const sc = scenarioEl.value;
+        const ord = orderEl.value;
+        const sz = Number(sizeEl.value || 0);
+        const algo = algoEl.value;
+
+        warningChip.classList.toggle('hidden', !(sc !== 'random' && sz > 2500 && algo !== 'iterative'));
+
+        if (window.QuickSortStage?.applyScenario) {
+            window.QuickSortStage.applyScenario(sc, ord);
         }
+    }
 
-        document.getElementById('singleResult').classList.remove('hidden');
-        document.getElementById('resIter').innerText = data.iterative_ms !== undefined ? `${data.iterative_ms} ms` : 'Tidak dijalankan';
-        document.getElementById('resRec').innerText = data.recursive_error ? data.recursive_error : (data.recursive_ms !== undefined ? `${data.recursive_ms} ms` : 'Tidak dijalankan');
+    scenarioEl.addEventListener('change', syncStagePreview);
+    orderEl.addEventListener('change', syncStagePreview);
+    sizeEl.addEventListener('input', syncStagePreview);
+    algoEl.addEventListener('change', syncStagePreview);
 
-        const highlight = (col) => sortBy === col ? 'font-bold text-blue-700 bg-blue-50' : '';
+    async function runSingle() {
+        const btn = document.getElementById('btnRunSingle');
+        const errBox = document.getElementById('singleError');
+        const sortBy = document.getElementById('sort_by').value;
+        const scenario = scenarioEl.value;
+        const order = orderEl.value;
+        const algo = algoEl.value;
+        const size = Number(sizeEl.value);
 
-        document.getElementById('previewTable').innerHTML = (data.sorted_sample || []).map(row => `
-            <tr class="border-t">
-                <td class="p-2 ${highlight('id')}">${row.id}</td>
-                <td class="p-2">${row.gender}</td>
-                <td class="p-2 ${highlight('math')}">${row.math}</td>
-                <td class="p-2 ${highlight('reading')}">${row.reading}</td>
-                <td class="p-2 ${highlight('writing')}">${row.writing}</td>
-                <td class="p-2 ${highlight('final_score')}">${row.final_score}</td>
-            </tr>
-        `).join('');
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+
+        btn.disabled = true;
+        btn.querySelector('span').textContent = 'Menjalankan...';
+        window.rkPlayTone?.(480, 0.05, 'triangle', 0.035);
+
+        window.QuickSortStage?.playSortPulse(algo, scenario, order);
+
+        try {
+            const res = await fetch("{{ route('quicksort.single') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({ algo, size, scenario, sort_by: sortBy, order })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                errBox.textContent = 'Input tidak valid: ' + (data.message || 'Periksa kembali parameter pengujian (N antara 10 hingga 10.000).');
+                errBox.classList.remove('hidden');
+                window.rkPlayTone?.(220, 0.09, 'sawtooth', 0.03);
+                return;
+            }
+
+            document.getElementById('singleResult').classList.remove('hidden');
+            document.getElementById('singleMetaBadge').textContent = `N = ${size.toLocaleString()} · ${scenario.toUpperCase()} · ${order.toUpperCase()}`;
+
+            const resIterEl = document.getElementById('resIter');
+            const resRecEl = document.getElementById('resRec');
+            const resDeltaEl = document.getElementById('resDelta');
+
+            resIterEl.textContent = data.iterative_ms !== undefined ? `${data.iterative_ms} ms` : '-';
+
+            if (data.recursive_error) {
+                resRecEl.textContent = 'Stack Limit';
+                resRecEl.className = 'rk-stat-value text-[var(--color-denied)] text-2xl';
+                errBox.textContent = data.recursive_error;
+                errBox.classList.remove('hidden');
+            } else {
+                resRecEl.className = 'rk-stat-value text-[var(--color-lamp)]';
+                resRecEl.textContent = data.recursive_ms !== undefined ? `${data.recursive_ms} ms` : '-';
+            }
+
+            if (data.iterative_ms !== undefined && data.recursive_ms !== undefined && !data.recursive_error) {
+                const iter = Number(data.iterative_ms);
+                const rec = Number(data.recursive_ms);
+                const diff = Math.abs(iter - rec).toFixed(4);
+                if (iter < rec) {
+                    resDeltaEl.textContent = `Iteratif -${diff} ms`;
+                } else if (rec < iter) {
+                    resDeltaEl.textContent = `Rekursif -${diff} ms`;
+                } else {
+                    resDeltaEl.textContent = 'Seimbang';
+                }
+            } else {
+                resDeltaEl.textContent = data.recursive_error ? 'Iteratif Aman' : 'Mode Tunggal';
+            }
+
+            const highlight = (col) => sortBy === col ? 'rk-col-highlight' : '';
+            document.getElementById('previewTable').innerHTML = (data.sorted_sample || []).map(row => `
+                <tr>
+                    <td class="${highlight('id')}">${row.id}</td>
+                    <td>${row.gender}</td>
+                    <td class="${highlight('math')}">${row.math}</td>
+                    <td class="${highlight('reading')}">${row.reading}</td>
+                    <td class="${highlight('writing')}">${row.writing}</td>
+                    <td class="${highlight('final_score')}">${row.final_score}</td>
+                </tr>
+            `).join('');
+
+            window.rkPlayTone?.(680, 0.08, 'sine', 0.04);
+        } catch (err) {
+            errBox.textContent = 'Gagal menghubungi server pengujian.';
+            errBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.querySelector('span').textContent = 'Jalankan Pengujian';
+        }
     }
 </script>
 @endpush
