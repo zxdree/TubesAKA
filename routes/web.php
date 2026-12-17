@@ -1,17 +1,15 @@
 <?php
 
+use App\Http\Controllers\QuickSortComparisonController;
+use App\Http\Controllers\ViewAndInputController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\QuickSortController;
-use App\Http\Controllers\StudentCsvController;
 
-// Halaman 1: Uji Tunggal (Home)
-Route::get('/', [QuickSortController::class, 'index'])->name('page.single');
-Route::post('/quicksort/single', [QuickSortController::class, 'runSingle'])->name('quicksort.single');
+// Output Tampilan & Input Data CSV (1 Controller)
+Route::get('/', [ViewAndInputController::class, 'singlePage'])->name('page.single');
+Route::get('/benchmark', [ViewAndInputController::class, 'benchmarkPage'])->name('page.benchmark');
+Route::get('/create', [ViewAndInputController::class, 'createPage'])->name('page.create');
+Route::post('/students/csv', [ViewAndInputController::class, 'store'])->name('students.csv.store');
 
-// Halaman 2: Benchmark & Grafik
-Route::get('/benchmark', [QuickSortController::class, 'benchmarkPage'])->name('page.benchmark');
-Route::post('/quicksort/benchmark', [QuickSortController::class, 'runBenchmark'])->name('quicksort.benchmark');
-
-// Halaman 3: Input Data Baru ke CSV
-Route::get('/create', [StudentCsvController::class, 'create'])->name('page.create');
-Route::post('/students/csv', [StudentCsvController::class, 'store'])->name('students.csv.store');
+// Pembanding Quick Sort (memanggil QuickSortIterativeController & QuickSortRecursiveController)
+Route::post('/quicksort/single', [QuickSortComparisonController::class, 'runSingle'])->name('quicksort.single');
+Route::post('/quicksort/benchmark', [QuickSortComparisonController::class, 'runBenchmark'])->name('quicksort.benchmark');

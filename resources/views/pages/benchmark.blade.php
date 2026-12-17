@@ -128,13 +128,11 @@
     benchOrderEl.addEventListener('change', syncBenchStage);
 
     function getChartPalette() {
-        const styles = getComputedStyle(document.documentElement);
-        const isDark = document.documentElement.dataset.stTheme === 'dark';
         return {
-            text: styles.getPropertyValue('--color-text-muted').trim() || (isDark ? '#a9dedb' : '#0f6070'),
-            grid: isDark ? 'rgba(127, 227, 224, 0.14)' : 'rgba(15, 96, 112, 0.12)',
-            iter: isDark ? '#20b8c4' : '#0f6070',
-            rec: isDark ? '#a6e45a' : '#6fbf2b',
+            text: '#a9dedb',
+            grid: 'rgba(127, 227, 224, 0.14)',
+            iter: '#20b8c4',
+            rec: '#a6e45a',
         };
     }
 

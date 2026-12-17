@@ -53,8 +53,8 @@
             </div>
 
             <div>
-                <label for="size" class="rk-label">Ukuran Input (N: 10–10.000)</label>
-                <input type="number" id="size" value="{{ min(10000, max(10, $totalRows)) }}" min="10" max="10000" class="rk-input">
+                <label for="size" class="rk-label">Ukuran Input (N: 10–{{ number_format($totalRows) }})</label>
+                <input type="number" id="size" value="{{ min($totalRows, max(10, $totalRows)) }}" min="10" max="{{ number_format($totalRows) }}" class="rk-input">
             </div>
 
             <div>

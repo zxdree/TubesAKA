@@ -1,22 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" data-st-theme="light">
+<html lang="id" data-st-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'QuickSort Analyzer — Tugas Besar AKA')</title>
-
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('rk-theme');
-                if (t !== 'light' && t !== 'dark') {
-                    t = 'light';
-                }
-                document.documentElement.dataset.stTheme = t;
-            } catch (e) {}
-        })();
-    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,43 +65,11 @@
                 </li>
             </ul>
 
-            <div class="flex items-center gap-2">
-                <button type="button"
-                        id="rk-sound-toggle"
-                        aria-label="Efek suara antarmuka"
-                        aria-pressed="true"
-                        data-sound-state="on"
-                        class="rk-icon-btn rk-glass"
-                        title="Toggle Sound FX">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rk-theme-icon rk-sound-on" aria-hidden="true">
-                        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
-                        <path d="M16 9a5 5 0 0 1 0 6"/>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rk-theme-icon rk-sound-off" aria-hidden="true">
-                        <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/>
-                        <path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/>
-                    </svg>
-                </button>
-
-                <button type="button"
-                        id="rk-theme-toggle"
-                        aria-label="Ubah tema terang atau gelap"
-                        class="rk-icon-btn rk-glass"
-                        title="Toggle Light / Dark Mode">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rk-theme-icon rk-theme-sun" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-                        <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rk-theme-icon rk-theme-moon" aria-hidden="true">
-                        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
-                    </svg>
-                </button>
-
+            <div class="flex items-center gap-2 lg:hidden">
                 <button type="button"
                         id="rk-menu-open"
                         aria-label="Buka menu navigasi"
-                        class="lg:hidden rk-icon-btn rk-glass">
+                        class="rk-icon-btn rk-glass">
                     <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>
                     </svg>
@@ -154,13 +110,6 @@
                     <span class="rk-dot rk-dot-lime"></span>
                     <span id="rk-stage-status">RANDOM &middot; DESC</span>
                 </span>
-                <button type="button" id="rk-stage-pulse" class="rk-btn-ghost rk-glass text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                    Simulasi 3D
-                </button>
-                <button type="button" id="rk-stage-reset" class="rk-btn-ghost rk-glass text-sm" title="Reset posisi kamera">
-                    Reset
-                </button>
             </div>
         </div>
     </main>

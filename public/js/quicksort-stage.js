@@ -14,7 +14,7 @@ class QuickSortStageController {
         if (!this.container || !this.canvas) return;
 
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        this.theme = document.documentElement.dataset.stTheme === 'dark' ? 'dark' : 'light';
+        this.theme = 'dark';
 
         this.barCount = 24;
         this.arcRadius = 4.9;
@@ -525,8 +525,8 @@ class QuickSortStageController {
         });
     }
 
-    setTheme(theme) {
-        this.theme = theme === 'dark' ? 'dark' : 'light';
+    setTheme() {
+        this.theme = 'dark';
         this.applyThemeColors();
     }
 
