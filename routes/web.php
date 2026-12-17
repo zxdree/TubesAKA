@@ -10,6 +10,9 @@ Route::get('/benchmark', [ViewAndInputController::class, 'benchmarkPage'])->name
 Route::get('/create', [ViewAndInputController::class, 'createPage'])->name('page.create');
 Route::post('/students/csv', [ViewAndInputController::class, 'store'])->name('students.csv.store');
 
+// Tampilan Versi Sederhana (Tanpa Three.js) — Tahap 1: Uji Tunggal
+Route::get('/simple', [ViewAndInputController::class, 'simpleSinglePage'])->name('simple.single');
+
 // Pembanding Quick Sort (memanggil QuickSortIterativeController & QuickSortRecursiveController)
 Route::post('/quicksort/single', [QuickSortComparisonController::class, 'runSingle'])->name('quicksort.single');
 Route::post('/quicksort/benchmark', [QuickSortComparisonController::class, 'runBenchmark'])->name('quicksort.benchmark');
