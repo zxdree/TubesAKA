@@ -28,11 +28,7 @@ abstract class Controller
         ];
     }
 
-    /**
-     * Partisi Lomuto untuk Quick Sort pada kolom dan arah urutan tertentu.
-     *
-     * @param  array<int, array<string, mixed>>  $arr
-     */
+    // kegunaan dari partition adalah untuk memisahkan data berdasarkan pivot
     protected function partition(array &$arr, int $low, int $high, string $sortBy, string $order): int
     {
         $pivot = $arr[$high][$sortBy];

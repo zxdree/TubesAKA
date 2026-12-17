@@ -34,6 +34,16 @@ class ViewAndInputController extends Controller
         return view('pages.simple.single', compact('totalRows'));
     }
 
+    /**
+     * Menampilkan tampilan sederhana tanpa Three.js (Tahap 2: Pembanding & Grafik).
+     */
+    public function simpleBenchmarkPage(): View
+    {
+        $totalRows = count($this->loadAll());
+
+        return view('pages.simple.benchmark', compact('totalRows'));
+    }
+
     // metode untuk menampilkan halaman benchmark
     public function benchmarkPage(): View
     {
